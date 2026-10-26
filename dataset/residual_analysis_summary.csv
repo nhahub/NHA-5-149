@@ -1,0 +1,7 @@
+model,n,mean_residual,bias_%_of_mean_sales,trend_slope_per_day,trend_p_value,acf_lag1,acf_lag7,ljung_box_p_lag7
+Seasonal naive (14d),42.0,-14876.3333,-0.2223,1347.062,0.8456,0.3201,-0.1265,0.355
+"SARIMA(1,1,1)(1,1,1,7)",42.0,-184563.9339,-2.7575,14502.1947,0.403,0.5648,-0.4812,0.0
+XGBoost (original params),42.0,163078.2307,2.4365,9724.3675,0.0592,0.3384,-0.2465,0.0071
+XGBoost (tuned),42.0,684268.841,10.2234,26289.1963,0.0001,0.3118,0.3389,0.035
+"XGBoost (Person 3, saved forecasts)",42.0,311922.1595,4.6603,21187.0418,0.0001,0.379,0.1449,0.0303
+"XGBoost (original params), 3 windows pooled",126.0,349169.3831,5.2538,-1361.9516,0.2933,0.1065,0.0177,0.4675

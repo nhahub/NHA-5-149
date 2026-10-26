@@ -1,0 +1,44 @@
+{
+  "model": "XGBoost (original params)",
+  "type": "XGBRegressor (recursive 1-day-ahead forecasting)",
+  "parameters": {
+    "n_estimators": 300,
+    "max_depth": 5,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 1.0,
+    "min_child_weight": 5,
+    "reg_lambda": 1
+  },
+  "features": [
+    "Year",
+    "Month",
+    "Day",
+    "DayOfYear",
+    "WeekOfYear",
+    "IsWeekend",
+    "DayOfWeek",
+    "Promo",
+    "SchoolHoliday",
+    "StateHoliday",
+    "Sales_lag_1",
+    "Sales_lag_7",
+    "Sales_lag_14",
+    "Sales_lag_28",
+    "Sales_roll_mean_7",
+    "Sales_roll_mean_14"
+  ],
+  "training_period": [
+    "2013-01-01",
+    "2015-06-19"
+  ],
+  "validation_RMSE": 708648.2831890543,
+  "mean_RMSE_all_windows": 616877.8449958476,
+  "test_metrics": {
+    "RMSE": 433336.96860943426,
+    "MAE": 311583.3541666667,
+    "MAPE_%": 8.742790503787033,
+    "MAPE_normal_%": 4.581143322842494
+  },
+  "xgboost_version": "3.4.1"
+}

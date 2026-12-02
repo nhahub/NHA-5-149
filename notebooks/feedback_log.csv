@@ -1,0 +1,2 @@
+run_time_utc,model_version,latest_window_end,latest_window_status,drift_flags,action,reasons
+2026-12-02 11:55:27,mlflow:b262f651d8614edc9a030d6fd40fe269,2015-07-31,CRITICAL,0,RETRAIN,"2 consecutive window(s) at WARNING or above; latest window CRITICAL (error 1.54x reference; under-predicting by 8.2%) | no input/target drift detected; the latest window is forecast 39 days ahead on average, so part of the error may be horizon-related (recursive forecasting)"

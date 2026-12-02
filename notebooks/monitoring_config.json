@@ -1,0 +1,30 @@
+{
+  "model_version": "mlflow:b262f651d8614edc9a030d6fd40fe269",
+  "reference_metrics": {
+    "RMSE": 546237.24,
+    "MAE": 408144.28,
+    "MAPE_%": 10.04,
+    "MAPE_normal_%": 5.98
+  },
+  "window_days": 7,
+  "thresholds": {
+    "error_ratio_warning": 1.25,
+    "error_ratio_critical": 1.5,
+    "bias_pct_warning": 5.0,
+    "bias_pct_critical": 10.0,
+    "drift_pvalue_alert": 0.05,
+    "drift_pvalue_warning": 0.1,
+    "min_null_windows": 20
+  },
+  "retrain": {
+    "consecutive_windows": 2
+  },
+  "drift_features": {
+    "Promo": "model input",
+    "SchoolHoliday": "model input",
+    "StateHoliday": "model input",
+    "DayOfWeek": "model input",
+    "Sales": "target",
+    "OpenStores": "data coverage"
+  }
+}

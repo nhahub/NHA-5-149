@@ -1,0 +1,47 @@
+name: MLOps checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  # Weekly monitoring. Enable it once real actual sales are logged (see MLOPS_REPORT.md, alert policy):
+  # schedule:
+  #   - cron: "0 7 * * 1"
+
+jobs:
+  integration-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt matplotlib scipy
+      - name: Integration checks
+        run: python scripts/integration_check.py
+
+  monitoring:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install pandas numpy scipy matplotlib
+      - name: Run monitoring
+        # exit code 0 = NONE, 1 = INVESTIGATE, 2 = RETRAIN; a non-zero code fails the job,
+        # which sends GitHub's failure notification to the people watching the repository
+        run: python monitoring.py
+      - name: Keep the monitoring report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoring-report
+          path: |
+            dataset/monitoring/*.png
+            dataset/monitoring/*.csv

@@ -1,0 +1,8 @@
+# Keep data and model files byte-identical on every operating system,
+# so the hashes recorded in MLflow and DVC match after a checkout (no CRLF/LF conversion).
+*.csv   -text
+*.json  -text
+*.joblib binary
+*.zip    binary
+*.db     binary
+*.ubj    binary

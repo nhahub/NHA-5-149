@@ -1,0 +1,10 @@
+[core]
+    remote = storage
+
+# Default remote: a folder next to the repository. It works on one machine only.
+# Replace it with a shared remote that every team member can reach, for example:
+#   Google Drive : dvc remote modify storage url gdrive://<folder-id>        (pip install "dvc[gdrive]")
+#   DagsHub      : dvc remote modify storage url https://dagshub.com/<user>/<repo>.dagshub
+#   Amazon S3    : dvc remote modify storage url s3://<bucket>/<path>        (pip install "dvc[s3]")
+['remote "storage"']
+    url = ../dvc-storage

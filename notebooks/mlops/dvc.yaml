@@ -1,0 +1,20 @@
+stages:
+  monitor:
+    desc: Evaluate the prediction log, detect drift and write the monitoring results and charts
+    cmd: python monitoring.py --no-fail
+    deps:
+      - monitoring.py
+      - dataset/forecasting/train_daily.csv
+      - dataset/monitoring/prediction_log.csv
+      - dataset/monitoring/monitoring_config.json
+    outs:
+      - dataset/monitoring/performance_by_window.csv:
+          cache: false
+      - dataset/monitoring/drift_report.csv:
+          cache: false
+      - dataset/monitoring/retraining_data.csv:
+          cache: false
+      - dataset/monitoring/performance_charts.png:
+          cache: false
+      - dataset/monitoring/drift_chart.png:
+          cache: false

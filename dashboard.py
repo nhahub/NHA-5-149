@@ -16,12 +16,12 @@ store = pd.read_csv(DATASET_DIR / "store.csv")
 train["Date"] = pd.to_datetime(train["Date"])
 
 df = train.merge(
-    store[["Store", "StoreType"]],
+    store[["Store", "StoreType"]], #merge the two dataframes to get the store type for each store
     on="Store",
-    how="left"
-)
+    how="left" #keep all rows from the train dataframe, even if there is no matching store in the store dataframe
+)  
 
-df["Month"] = df["Date"].dt.to_period("M").astype(str)
+df["Month"] = df["Date"].dt.to_period("M").astype(str) #extract the month from the date and convert it to a string
 
 day_names = {
     1: "Monday",
@@ -40,15 +40,15 @@ days_order = [
     "Friday", "Saturday", "Sunday"
 ]
 
-months = sorted(df["Month"].unique())
-stores = sorted(df["Store"].unique())
-store_types = sorted(df["StoreType"].dropna().unique())
+months = sorted(df["Month"].unique())  # get unique months from the data and sort them
+stores = sorted(df["Store"].unique())  #get unique stores from the data and sort them
+store_types = sorted(df["StoreType"].dropna().unique()) #get unique store types from the data, drop any NaN values, and sort them
 
 # ----------------------------------
 # 2. Create the Dash application
 # ----------------------------------
 
-app = Dash(__name__)
+app = Dash(__name__) # creates dash application
 
 app.layout = html.Div(
     style={
@@ -57,8 +57,8 @@ app.layout = html.Div(
         "padding": "25px"
     },
     children=[
-        html.H1(
-            "Rossmann Store Sales Dashboard",
+        html.H1( 
+            "Rossmann Store Sales Dashboard", #title of the dashboard
             style={"textAlign": "center", "color": "#17365D"}
         ),
 
@@ -68,7 +68,7 @@ app.layout = html.Div(
         ),
 
         # Filters
-        html.Div(
+        html.Div( # this div contains the filters for the dashboard
             style={
                 "display": "grid",
                 "gridTemplateColumns": "repeat(5, minmax(150px, 1fr))",
@@ -77,7 +77,7 @@ app.layout = html.Div(
                 "padding": "20px",
                 "borderRadius": "10px"
             },
-            children=[
+            children=[ # creates the dropdown to allow users to select one or more stores, months, store types, promotions, and days of the week to filter the data
                 html.Div([
                     html.Label("Store"),
                     dcc.Dropdown(
@@ -169,7 +169,7 @@ app.layout = html.Div(
 # 3. Update charts when filters change
 # ----------------------------------
 
-@app.callback(
+@app.callback(  #connects 5 dropdown to 6 graphs
     Output("sales-over-time", "figure"),
     Output("sales-by-month", "figure"),
     Output("sales-by-day", "figure"),
@@ -187,7 +187,7 @@ def update_dashboard(selected_stores, selected_months,
 
     filtered = df
 
-    if selected_stores:
+    if selected_stores: #filter the dataset and keeping the only selected option
         filtered = filtered[
             filtered["Store"].isin(selected_stores)
         ]
